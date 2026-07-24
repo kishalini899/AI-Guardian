@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Hackathon Team - AI Guardian{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="text-center max-w-800 mx-auto mb-5" data-aos="fade-up">
+        <div class="badge-glow mb-2"><i class="fas fa-users me-1"></i> INNOVATORS & BUILDERS</div>
+        <h1 class="text-white display-5">Meet the AI Guardian Team</h1>
+        <p class="text-muted lead fs-6">
+            Multi-disciplinary team combining expertise in Embedded Systems, AI Engineering, Full-Stack Web Development, and Environmental Sustainability.
+        </p>
+    </div>
+
+    <!-- Team Cards Grid -->
+    <div class="row g-4 justify-content-center">
+        <!-- Team Member 1 -->
+        <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+            <div class="glass-card p-4 text-center h-100">
+                <div class="mb-3 mx-auto rounded-circle d-flex align-items-center justify-content-center" style="width: 90px; height: 90px; background: rgba(0, 245, 212, 0.1); border: 2px solid var(--accent-green);">
+                    <i class="fas fa-user-astronaut fs-1 text-emerald"></i>
+                </div>
+                <h4 class="text-white mb-1">Alex Morgan</h4>
+                <div class="badge bg-emerald text-dark fw-bold mb-3">Lead AI & Full-Stack Architect</div>
+                <p class="text-muted small">Specializes in Flask backends, Machine Learning optimization, and glassmorphic user interfaces.</p>
+                <div class="d-flex justify-content-center gap-3 fs-5 text-muted pt-2 border-top border-secondary">
+                    <a href="#" class="text-muted"><i class="fab fa-github"></i></a>
+                    <a href="#" class="text-muted"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Member 2 -->
+        <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+            <div class="glass-card p-4 text-center h-100">
+                <div class="mb-3 mx-auto rounded-circle d-flex align-items-center justify-content-center" style="width: 90px; height: 90px; background: rgba(0, 180, 216, 0.1); border: 2px solid var(--accent-cyan);">
+                    <i class="fas fa-microchip fs-1 text-cyan"></i>
+                </div>
+                <h4 class="text-white mb-1">Sarah Chen</h4>
+                <div class="badge bg-cyan text-dark fw-bold mb-3">IoT & Embedded Systems Engineer</div>
+                <p class="text-muted small">Expert in ESP32 firmware, C++, analog sensor calibration, and relay actuator circuits.</p>
+                <div class="d-flex justify-content-center gap-3 fs-5 text-muted pt-2 border-top border-secondary">
+                    <a href="#" class="text-muted"><i class="fab fa-github"></i></a>
+                    <a href="#" class="text-muted"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Member 3 -->
+        <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+            <div class="glass-card p-4 text-center h-100">
+                <div class="mb-3 mx-auto rounded-circle d-flex align-items-center justify-content-center" style="width: 90px; height: 90px; background: rgba(255, 183, 3, 0.1); border: 2px solid var(--accent-warning);">
+                    <i class="fas fa-palette fs-1 text-warning"></i>
+                </div>
+                <h4 class="text-white mb-1">David Rodriguez</h4>
+                <div class="badge bg-warning text-dark fw-bold mb-3">UI/UX Designer & Frontend Lead</div>
+                <p class="text-muted small">Crafts immersive glassmorphism aesthetics, responsive layouts, and Chart.js telemetry dashboards.</p>
+                <div class="d-flex justify-content-center gap-3 fs-5 text-muted pt-2 border-top border-secondary">
+                    <a href="#" class="text-muted"><i class="fab fa-github"></i></a>
+                    <a href="#" class="text-muted"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Member 4 -->
+        <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+            <div class="glass-card p-4 text-center h-100">
+                <div class="mb-3 mx-auto rounded-circle d-flex align-items-center justify-content-center" style="width: 90px; height: 90px; background: rgba(255, 77, 109, 0.1); border: 2px solid var(--accent-danger);">
+                    <i class="fas fa-leaf fs-1 text-danger"></i>
+                </div>
+                <h4 class="text-white mb-1">Elena Rostova</h4>
+                <div class="badge bg-danger text-white fw-bold mb-3">Environmental Scientist</div>
+                <p class="text-muted small">Domain specialist in textile dye chemical compositions, industrial compliance standards, and SDG metrics.</p>
+                <div class="d-flex justify-content-center gap-3 fs-5 text-muted pt-2 border-top border-secondary">
+                    <a href="#" class="text-muted"><i class="fab fa-github"></i></a>
+                    <a href="#" class="text-muted"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

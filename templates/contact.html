@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Contact & Deployment - AI Guardian{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="text-center max-w-800 mx-auto mb-5" data-aos="fade-up">
+        <div class="badge-glow mb-2"><i class="fas fa-envelope me-1"></i> GET IN TOUCH</div>
+        <h1 class="text-white display-5">Deploy AI Guardian to Your Plant</h1>
+        <p class="text-muted lead fs-6">
+            Inquire about installing IoT sensing nodes, custom AI models, or integrating automated relay hardware for your textile dyeing facility.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Contact Form -->
+        <div class="col-lg-7" data-aos="fade-right">
+            <div class="glass-card p-4 p-md-5">
+                <h3 class="text-white mb-4"><i class="fas fa-paper-plane text-emerald me-2"></i> Plant Deployment Request</h3>
+                <form id="contact-form" onsubmit="handleFormSubmit(event)">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small fw-bold">Your Name</label>
+                            <input type="text" class="form-control bg-dark border-secondary text-white" placeholder="John Doe" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small fw-bold">Plant / Organization Name</label>
+                            <input type="text" class="form-control bg-dark border-secondary text-white" placeholder="GreenTextile Corp" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small fw-bold">Work Email</label>
+                            <input type="email" class="form-control bg-dark border-secondary text-white" placeholder="john@greentextile.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small fw-bold">Phone / WhatsApp</label>
+                            <input type="tel" class="form-control bg-dark border-secondary text-white" placeholder="+1 (555) 019-2834" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-muted small fw-bold">Daily Wastewater Flow Volume</label>
+                            <select class="form-select bg-dark border-secondary text-white">
+                                <option>&lt; 10,000 Liters / day</option>
+                                <option selected>10,000 - 50,000 Liters / day</option>
+                                <option">50,000 - 200,000 Liters / day</option>
+                                <option">&gt; 200,000 Liters / day</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-muted small fw-bold">Inquiry / Message Details</label>
+                            <textarea class="form-control bg-dark border-secondary text-white" rows="4" placeholder="Describe your effluent treatment setup, existing hardware, or hackathon collaboration request..." required></textarea>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-primary-glow w-100 py-3">
+                                <i class="fas fa-paper-plane me-2"></i> Submit Inquiry
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Plant Contact Info & Map Placeholder -->
+        <div class="col-lg-5" data-aos="fade-left">
+            <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <h3 class="text-white mb-4"><i class="fas fa-building text-cyan me-2"></i> Project Operations</h3>
+                    <div class="d-flex flex-column gap-4">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="metric-icon text-emerald"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h6 class="text-white mb-1">Hackathon HQ & Lab</h6>
+                                <p class="text-muted small mb-0">Clean Tech Innovation Center, Industrial Tech Zone, CA 90210</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="metric-icon text-cyan"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h6 class="text-white mb-1">Email Inquiry</h6>
+                                <p class="text-muted small mb-0">contact@aiguardian-textile.org</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="metric-icon text-warning"><i class="fas fa-phone-alt"></i></div>
+                            <div>
+                                <h6 class="text-white mb-1">IoT Hardware Hotline</h6>
+                                <p class="text-muted small mb-0">+1 (800) 555-TEXTILE (24/7 Monitoring)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulated Location Map Container -->
+                <div class="mt-4 p-4 rounded-4 text-center" style="background: rgba(10, 25, 47, 0.8); border: 1px dashed var(--glass-border-accent);">
+                    <i class="fas fa-map-marked-alt display-4 text-emerald mb-2"></i>
+                    <h5 class="text-white mb-1">IoT Node Network Active</h5>
+                    <p class="text-muted small mb-0">Connected via ESP32 WiFi & MQTT Protocols</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function handleFormSubmit(e) {
+    e.preventDefault();
+    showToast('Thank you! Your deployment request has been received. Our team will contact you shortly.', 'success');
+    document.getElementById('contact-form').reset();
+}
+</script>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Control Panel - AI Guardian{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4" data-aos="fade-down">
+        <div>
+            <div class="badge-glow mb-1"><i class="fas fa-sliders-h me-1"></i> DIRECT ACTUATION INTERFACE</div>
+            <h1 class="text-white h2 mb-0">Hardware Control Panel</h1>
+        </div>
+        <div>
+            <span class="badge bg-dark border border-secondary text-emerald p-2 px-3">
+                <i class="fas fa-microchip me-1"></i> Relay Overrides Connected
+            </span>
+        </div>
+    </div>
+
+    <!-- Actuator Toggle Cards -->
+    <div class="row g-4 mb-4">
+        <!-- 1. Monitoring Toggle -->
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+            <div class="glass-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-white mb-0"><i class="fas fa-satellite-dish text-emerald me-2"></i> Monitoring Stream</h4>
+                    <span id="control-system-status" class="status-pill good">ACTIVE</span>
+                </div>
+                <p class="text-muted small mb-4">Enable or pause continuous 2-second REST telemetry polling from ESP32 sensors.</p>
+                <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                    <input class="form-check-input ms-0" type="checkbox" id="switch-monitoring" checked>
+                    <label class="form-check-label text-light fw-bold" for="switch-monitoring">Start / Stop Telemetry</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Water Pump Toggle -->
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+            <div class="glass-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-white mb-0"><i class="fas fa-pump-soap text-cyan me-2"></i> Effluent Pump</h4>
+                    <span id="control-motor-status" class="status-pill active">ON</span>
+                </div>
+                <p class="text-muted small mb-4">Manually start or stop the 12V submersible effluent recirculating pump.</p>
+                <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                    <input class="form-check-input ms-0" type="checkbox" id="switch-motor" checked>
+                    <label class="form-check-label text-light fw-bold" for="switch-motor">Pump ON / OFF</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Solenoid Valve Toggle -->
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+            <div class="glass-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-white mb-0"><i class="fas fa-faucet text-warning me-2"></i> Solenoid Valve</h4>
+                    <span id="control-valve-status" class="status-pill good">OPEN</span>
+                </div>
+                <p class="text-muted small mb-4">Open or close the electromagnetic safety valve on the discharge main pipe.</p>
+                <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                    <input class="form-check-input ms-0" type="checkbox" id="switch-valve" checked>
+                    <label class="form-check-label text-light fw-bold" for="switch-valve">Valve OPEN / CLOSE</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- High-Priority Overrides: Emergency & System Reset -->
+    <div class="row g-4" data-aos="fade-up" data-aos-delay="400">
+        <div class="col-lg-6">
+            <div class="glass-card p-4 text-center border-start border-4 border-danger">
+                <div class="text-danger display-5 mb-2"><i class="fas fa-skull-crossbones"></i></div>
+                <h3 class="text-white mb-2">Emergency Shutdown</h3>
+                <p class="text-muted small mb-4">
+                    Instantly trip safety relays: Closes Solenoid Valve, stops Effluent Pump, turns ON Acoustic Alarm Buzzer, and locks discharge channel.
+                </p>
+                <button id="btn-emergency-shutdown" class="btn btn-emergency">
+                    <i class="fas fa-power-off me-2"></i> EXECUTE EMERGENCY SHUTDOWN
+                </button>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="glass-card p-4 text-center border-start border-4 border-info">
+                <div class="text-cyan display-5 mb-2"><i class="fas fa-undo-alt"></i></div>
+                <h3 class="text-white mb-2">System Reset</h3>
+                <p class="text-muted small mb-4">
+                    Clears emergency state locks, resets acoustic buzzer alarms, restores safe default parameters, and re-engages normal monitoring.
+                </p>
+                <button id="btn-system-reset" class="btn btn-outline-glass w-100 py-3 font-weight-bold">
+                    <i class="fas fa-redo me-2"></i> RESET SYSTEM PARAMETERS
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% block scripts %}
+<script src="{{ url_request_root if url_request_root else '' }}/static/js/control.js"></script>
+{% endblock %}
+{% endblock %}

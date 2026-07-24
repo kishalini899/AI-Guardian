@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}About Project - AI Guardian{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="text-center max-w-800 mx-auto mb-5" data-aos="fade-up">
+        <div class="badge-glow mb-2">PROJECT VISION & ENVIRONMENTAL IMPACT</div>
+        <h1 class="text-white display-5">Tackling Industrial Textile Effluent</h1>
+        <p class="text-muted lead fs-6">
+            Empowering textile dyeing facilities with IoT telemetry and Machine Learning to stop toxic wastewater contamination before it reaches natural water bodies.
+        </p>
+    </div>
+
+    <!-- 1. The Textile Pollution Problem -->
+    <div class="row align-items-center gy-4 mb-5">
+        <div class="col-lg-6" data-aos="fade-right">
+            <div class="glass-card p-4 h-100">
+                <h3 class="text-white mb-3"><i class="fas fa-industry text-danger me-2"></i> The Textile Dyeing Problem</h3>
+                <p class="text-muted small">
+                    Textile dyeing plants use vast volumes of water mixed with synthetic azo dyes, heavy metals (chromium, copper, zinc), caustic soda, and fixatives. When this wastewater is discharged untreated or improperly neutralized:
+                </p>
+                <ul class="text-muted small d-flex flex-column gap-2 mb-0">
+                    <li><strong class="text-light">pH Extremes:</strong> Unregulated pH levels (&lt;6 or &gt;9) destroy aquatic biology and erode riverbanks.</li>
+                    <li><strong class="text-light">High TDS & Salinity:</strong> Excessive Total Dissolved Solids prevent water oxygenation and render ground water undrinkable.</li>
+                    <li><strong class="text-light">Severe Turbidity:</strong> Dense dye residues block sunlight penetration, preventing photosynthesis in aquatic plants.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+            <div class="glass-card p-4 h-100">
+                <h3 class="text-white mb-3"><i class="fas fa-exclamation-triangle text-warning me-2"></i> Current Industry Challenges</h3>
+                <p class="text-muted small">
+                    Conventional effluent treatment plants (ETPs) rely on outdated manual monitoring protocols:
+                </p>
+                <div class="d-flex flex-column gap-3">
+                    <div class="p-3 rounded-3" style="background: rgba(255, 183, 3, 0.05); border: 1px solid rgba(255, 183, 3, 0.2);">
+                        <div class="fw-bold text-warning mb-1">Delayed Laboratory Testing</div>
+                        <div class="text-muted small">Water samples sent to offsite labs take 24–48 hours to return results, during which toxic water flows freely.</div>
+                    </div>
+                    <div class="p-3 rounded-3" style="background: rgba(255, 77, 109, 0.05); border: 1px solid rgba(255, 77, 109, 0.2);">
+                        <div class="fw-bold text-danger mb-1">Human Operator Reliance</div>
+                        <div class="text-muted small">Manual valve switching is prone to human error, missed night-shift spikes, and unrecorded overflow events.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Our AI Solution -->
+    <div class="glass-card p-4 p-md-5 mb-5" data-aos="zoom-in">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-7">
+                <div class="badge bg-success text-dark fw-bold mb-2">OUR REVOLUTIONARY APPROACH</div>
+                <h2 class="text-white mb-3">AI Guardian Intelligent IoT Architecture</h2>
+                <p class="text-muted small mb-4">
+                    AI Guardian replaces manual delays with real-time digital intelligence. By deploying an array of calibrated IoT sensors directly inside the effluent channel, the system streams live chemical metrics into our predictive AI core.
+                </p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3" style="background: rgba(0, 245, 212, 0.05); border: 1px solid rgba(0, 245, 212, 0.2);">
+                            <div class="fw-bold text-emerald mb-1"><i class="fas fa-bolt me-1"></i> Instant Feedback Loop</div>
+                            <div class="text-muted small">Sub-second sensor polling ensures immediate detection of chemical anomalies.</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3" style="background: rgba(0, 180, 216, 0.05); border: 1px solid rgba(0, 180, 216, 0.2);">
+                            <div class="fw-bold text-cyan mb-1"><i class="fas fa-lock me-1"></i> Automated Containment</div>
+                            <div class="text-muted small">Relays instantly trip solenoid valves, diverting toxic batches into holding tanks.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div class="p-4 rounded-4" style="background: rgba(10, 25, 47, 0.8); border: 1px solid var(--glass-border-accent);">
+                    <i class="fas fa-shield-virus display-1 text-emerald mb-3"></i>
+                    <h4 class="text-white mb-2">Continuous Protection</h4>
+                    <p class="text-muted small mb-0">24/7/365 Autonomous Environmental Sentinel</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. UN Sustainable Development Goals (SDGs) -->
+    <div class="mb-5" data-aos="fade-up">
+        <div class="text-center mb-4">
+            <h2 class="text-white">Alignment with United Nations SDGs</h2>
+            <p class="text-muted">Targeting global sustainability milestones for clean water and industrial innovation.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="glass-card p-4 text-center h-100">
+                    <div class="display-4 text-cyan mb-3"><i class="fas fa-hand-holding-water"></i></div>
+                    <div class="badge bg-cyan text-dark mb-2 fw-bold">UN SDG 6</div>
+                    <h4 class="text-white">Clean Water & Sanitation</h4>
+                    <p class="text-muted small">Improves water quality by reducing pollution, eliminating dumping, and minimizing release of hazardous chemicals.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card p-4 text-center h-100">
+                    <div class="display-4 text-emerald mb-3"><i class="fas fa-recycle"></i></div>
+                    <div class="badge bg-emerald text-dark mb-2 fw-bold">UN SDG 12</div>
+                    <h4 class="text-white">Responsible Consumption</h4>
+                    <p class="text-muted small">Encourages sustainable textile manufacturing practices and enables circular water recycling in dyeing plants.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card p-4 text-center h-100">
+                    <div class="display-4 text-warning mb-3"><i class="fas fa-fish"></i></div>
+                    <div class="badge bg-warning text-dark mb-2 fw-bold">UN SDG 14</div>
+                    <h4 class="text-white">Life Below Water</h4>
+                    <p class="text-muted small">Prevents toxic chemical effluent from reaching river systems and ocean tributaries, preserving marine ecosystems.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

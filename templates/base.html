@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Guardian for Textile Dyeing Plants{% endblock %}</title>
+    <meta name="description" content="Intelligent IoT-Based Pollution Monitoring and Automated Control System for Textile Dyeing Plants">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom Glassmorphism Theme -->
+    <link rel="stylesheet" href="{{ url_request_root if url_request_root else '' }}/static/css/style.css">
+</head>
+<body>
+
+    <!-- Dynamic Status Ticker Header -->
+    <div class="status-ticker">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-3">
+                <span class="d-flex align-items-center gap-2">
+                    <span class="pulse-dot"></span>
+                    <strong class="text-light">IoT NODE 01:</strong> ESP32 Connected
+                </span>
+                <span class="text-muted d-none d-md-inline">|</span>
+                <span class="d-none d-md-inline text-muted">
+                    AI Risk Status: <span id="ticker-status-badge" class="status-pill warning">Moderate Pollution</span>
+                </span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-muted small"><i class="far fa-clock me-1"></i> <span id="live-clock">--:--:--</span></span>
+                <span class="badge bg-primary text-wrap"><i class="fas fa-microchip me-1"></i> ESP32 REST Active</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-xl sticky-top navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <div class="brand-icon">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+                <div>
+                    <span>AI GUARDIAN</span>
+                    <span class="d-block fs-6 text-muted font-monospace fw-normal" style="font-size: 0.65rem !important; letter-spacing: 1px;">TEXTILE POLLUTION CONTROL</span>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <i class="fas fa-bars fs-3"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link {% if page == 'home' %}active{% endif %}" href="/"><i class="fas fa-home me-1"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link {% if page == 'about' %}active{% endif %}" href="/about"><i class="fas fa-info-circle me-1"></i> About</a></li>
+                    <li class="nav-item"><a class="nav-link {% if page == 'components' %}active{% endif %}" href="/components"><i class="fas fa-microchip me-1"></i> Hardware</a></li>
+                    <li class="nav-item"><a class="nav-link {% if page == 'dashboard' %}active{% endif %}" href="/dashboard"><i class="fas fa-chart-line me-1"></i> Live Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link {% if page == 'prediction' %}active{% endif %}" href="/prediction"><i class="fas fa-brain me-1"></i> AI Prediction</a></li>
+                    <li class="nav-item"><a class="nav-link {% if page == 'alerts' %}active{% endif %}" href="/alerts"><i class="fas fa-bell me-1"></i> Alerts</a></li>
+                    <li class="nav-item"><a class="nav-link {% if page == 'control' %}active{% endif %}" href="/control"><i class="fas fa-sliders-h me-1"></i> Control Panel</a></li>
+                    <li class="nav-item"><a class="nav-link {% if page == 'reports' %}active{% endif %}" href="/reports"><i class="fas fa-file-invoice me-1"></i> Reports</a></li>
+                    <li class="nav-item"><a class="nav-link {% if page == 'team' %}active{% endif %}" href="/team"><i class="fas fa-users me-1"></i> Team</a></li>
+                    <li class="nav-item"><a class="nav-link {% if page == 'contact' %}active{% endif %}" href="/contact"><i class="fas fa-envelope me-1"></i> Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;"></div>
+
+    <!-- Main Page Content -->
+    <main class="flex-grow-1 py-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="brand-icon">
+                            <i class="fas fa-shield-virus"></i>
+                        </div>
+                        <h5 class="text-white mb-0">AI Guardian for Textile Dyeing Plants</h5>
+                    </div>
+                    <p class="text-muted small pe-lg-4">
+                        An end-to-end IoT and AI-driven effluent monitoring and automated actuation platform designed to eliminate toxic water contamination from textile manufacturing facilities.
+                    </p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white mb-3">Quick Navigation</h6>
+                    <ul class="list-unstyled text-muted small d-flex flex-column gap-2">
+                        <li><a href="/dashboard" class="text-muted text-decoration-none"><i class="fas fa-chevron-right me-1 text-accent"></i> Real-time Dashboard</a></li>
+                        <li><a href="/control" class="text-muted text-decoration-none"><i class="fas fa-chevron-right me-1 text-accent"></i> Hardware Actuators</a></li>
+                        <li><a href="/prediction" class="text-muted text-decoration-none"><i class="fas fa-chevron-right me-1 text-accent"></i> AI Risk Model</a></li>
+                        <li><a href="/reports" class="text-muted text-decoration-none"><i class="fas fa-chevron-right me-1 text-accent"></i> Compliance Analytics</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6 class="text-white mb-3">Hackathon Project Specs</h6>
+                    <p class="small text-muted mb-2"><i class="fas fa-bolt text-warning me-2"></i> Built with Flask, Bootstrap 5, Chart.js & ESP32 Microcontroller API</p>
+                    <p class="small text-muted"><i class="fas fa-leaf text-success me-2"></i> UN Sustainable Development Goals: SDG 6 (Clean Water) & SDG 14 (Life Below Water)</p>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap small text-muted">
+                <div>&copy; 2026 AI Guardian Hackathon Team. All rights reserved.</div>
+                <div><span class="badge bg-dark border border-secondary text-success"><i class="fas fa-check-circle me-1"></i> System Operational</span></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom Main JS -->
+    <script src="{{ url_request_root if url_request_root else '' }}/static/js/main.js"></script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

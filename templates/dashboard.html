@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Live Dashboard - AI Guardian{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4" data-aos="fade-down">
+        <div>
+            <div class="badge-glow mb-1"><i class="fas fa-satellite-dish me-1"></i> REAL-TIME IoT STREAM</div>
+            <h1 class="text-white h2 mb-0">Live Water Monitoring Dashboard</h1>
+        </div>
+        <div class="d-flex gap-2">
+            <span class="badge bg-dark border border-secondary text-light p-2 px-3 align-self-center">
+                <i class="fas fa-sync fa-spin text-emerald me-2"></i> Auto Refresh (2s)
+            </span>
+            <a href="/control" class="btn btn-primary-glow btn-sm align-self-center">
+                <i class="fas fa-sliders-h me-1"></i> Open Control Panel
+            </a>
+        </div>
+    </div>
+
+    <!-- Top Metric Cards Row (11 Sensor & Actuator Values) -->
+    <div class="row g-3 mb-4">
+        <!-- 1. Water pH -->
+        <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+            <div class="glass-card metric-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small fw-bold">WATER pH</span>
+                    <div class="metric-icon text-emerald"><i class="fas fa-flask"></i></div>
+                </div>
+                <div class="metric-value text-emerald" id="val-ph">7.20</div>
+                <div class="metric-unit">Safe Range: 6.5 - 8.5</div>
+            </div>
+        </div>
+
+        <!-- 2. Temperature -->
+        <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="150">
+            <div class="glass-card metric-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small fw-bold">TEMPERATURE</span>
+                    <div class="metric-icon text-danger"><i class="fas fa-thermometer-half"></i></div>
+                </div>
+                <div class="metric-value text-danger" id="val-temp">31.0 °C</div>
+                <div class="metric-unit">Normal Range: 20 - 35 °C</div>
+            </div>
+        </div>
+
+        <!-- 3. TDS -->
+        <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+            <div class="glass-card metric-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small fw-bold">TDS LEVEL</span>
+                    <div class="metric-icon text-cyan"><i class="fas fa-vial"></i></div>
+                </div>
+                <div class="metric-value text-cyan" id="val-tds">430 ppm</div>
+                <div class="metric-unit">Discharge Limit: &lt; 500 ppm</div>
+            </div>
+        </div>
+
+        <!-- 4. Turbidity -->
+        <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="250">
+            <div class="glass-card metric-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small fw-bold">TURBIDITY</span>
+                    <div class="metric-icon text-warning"><i class="fas fa-eye-slash"></i></div>
+                </div>
+                <div class="metric-value text-warning" id="val-turbidity">8.0 NTU</div>
+                <div class="metric-unit">Target Clarity: &lt; 10 NTU</div>
+            </div>
+        </div>
+
+        <!-- 5. Water Flow -->
+        <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+            <div class="glass-card metric-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small fw-bold">WATER FLOW RATE</span>
+                    <div class="metric-icon text-blue"><i class="fas fa-water"></i></div>
+                </div>
+                <div class="metric-value text-blue" id="val-flow">12.0 L/min</div>
+                <div class="metric-unit">Max Rate: 30 L/min</div>
+            </div>
+        </div>
+
+        <!-- 6. Water Level -->
+        <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="350">
+            <div class="glass-card metric-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small fw-bold">TANK WATER LEVEL</span>
+                    <div class="metric-icon text-primary"><i class="fas fa-layer-group"></i></div>
+                </div>
+                <div class="metric-value text-primary" id="val-level">76%</div>
+                <div class="metric-unit">Capacity: 10,000 Liters</div>
+            </div>
+        </div>
+
+        <!-- 7. Motor Status -->
+        <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+            <div class="glass-card metric-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small fw-bold">WATER PUMP MOTOR</span>
+                    <div class="metric-icon text-emerald"><i class="fas fa-pump-soap"></i></div>
+                </div>
+                <div class="mt-2"><span id="val-motor" class="status-pill active">ON</span></div>
+                <div class="metric-unit mt-2">Relay Channel 1 Active</div>
+            </div>
+        </div>
+
+        <!-- 8. Solenoid Valve Status -->
+        <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="450">
+            <div class="glass-card metric-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small fw-bold">SOLENOID VALVE</span>
+                    <div class="metric-icon text-emerald"><i class="fas fa-faucet"></i></div>
+                </div>
+                <div class="mt-2"><span id="val-valve" class="status-pill good">OPEN</span></div>
+                <div class="metric-unit mt-2">Effluent Discharge Line</div>
+            </div>
+        </div>
+
+        <!-- 9. Buzzer Status -->
+        <div class="col-lg-2 col-md-4" data-aos="zoom-in" data-aos-delay="500">
+            <div class="glass-card metric-card">
+                <span class="text-muted small fw-bold d-block mb-1">ALARM BUZZER</span>
+                <span id="val-buzzer" class="status-pill good">OFF</span>
+            </div>
+        </div>
+
+        <!-- 10. AI Prediction -->
+        <div class="col-lg-5 col-md-8" data-aos="zoom-in" data-aos-delay="550">
+            <div class="glass-card metric-card">
+                <span class="text-muted small fw-bold d-block mb-1"><i class="fas fa-brain text-accent me-1"></i> AI PREDICTION & CONFIDENCE</span>
+                <span id="val-prediction" class="status-pill warning">Moderate Pollution (95%)</span>
+            </div>
+        </div>
+
+        <!-- 11. Pollution Risk Level -->
+        <div class="col-lg-5 col-md-12" data-aos="zoom-in" data-aos-delay="600">
+            <div class="glass-card metric-card">
+                <span class="text-muted small fw-bold d-block mb-1"><i class="fas fa-shield-alt text-warning me-1"></i> POLLUTION RISK TIER</span>
+                <span id="val-pollution-level" class="status-pill warning">MEDIUM RISK</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Charts Section (4 Charts) -->
+    <div class="row g-4 mb-4">
+        <!-- Chart 1: Line Chart (pH over time) -->
+        <div class="col-lg-6" data-aos="fade-right">
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="text-white mb-0"><i class="fas fa-chart-line text-emerald me-2"></i> Real-time pH Dynamics</h5>
+                    <span class="badge bg-dark border border-secondary text-muted">Line Chart</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="phLineChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 2: Bar Chart (TDS vs Turbidity comparison) -->
+        <div class="col-lg-6" data-aos="fade-left">
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="text-white mb-0"><i class="fas fa-chart-bar text-cyan me-2"></i> TDS & Turbidity Level</h5>
+                    <span class="badge bg-dark border border-secondary text-muted">Bar Chart</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="tdsTurbidityChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 3: Pie Chart (Water Quality Parameter Composition) -->
+        <div class="col-lg-6" data-aos="fade-right">
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="text-white mb-0"><i class="fas fa-chart-pie text-warning me-2"></i> Effluent Contaminant Risk Share</h5>
+                    <span class="badge bg-dark border border-secondary text-muted">Pie Chart</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="qualityPieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 4: Doughnut Gauge Chart (Water Tank Capacity & Flow) -->
+        <div class="col-lg-6" data-aos="fade-left">
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="text-white mb-0"><i class="fas fa-tachometer-alt text-primary me-2"></i> Tank Volume Capacity</h5>
+                    <span class="badge bg-dark border border-secondary text-muted">Gauge Chart</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="flowLevelGaugeChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_request_root if url_request_root else '' }}/static/js/dashboard.js"></script>
+{% endblock %}

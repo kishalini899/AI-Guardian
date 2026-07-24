@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Environmental Reports - AI Guardian{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4" data-aos="fade-down">
+        <div>
+            <div class="badge-glow mb-1"><i class="fas fa-file-invoice me-1"></i> AUDIT & COMPLIANCE LOGS</div>
+            <h1 class="text-white h2 mb-0">Environmental Impact & Safety Reports</h1>
+        </div>
+        <div class="d-flex gap-2">
+            <button id="btn-print-report" onclick="window.print()" class="btn btn-primary-glow btn-sm">
+                <i class="fas fa-file-pdf me-1"></i> Download PDF / Print Report
+            </button>
+        </div>
+    </div>
+
+    <!-- Report Timeframe Selector Tabs -->
+    <div class="glass-card p-2 mb-4 d-inline-flex gap-2" data-aos="fade-up">
+        <button class="btn btn-outline-glass btn-sm active" onclick="loadReport('daily', this)"><i class="fas fa-calendar-day me-1"></i> Daily Report</button>
+        <button class="btn btn-outline-glass btn-sm" onclick="loadReport('weekly', this)"><i class="fas fa-calendar-week me-1"></i> Weekly Report</button>
+        <button class="btn btn-outline-glass btn-sm" onclick="loadReport('monthly', this)"><i class="fas fa-calendar-alt me-1"></i> Monthly Report</button>
+    </div>
+
+    <!-- Dynamic Printable Report Container -->
+    <div id="printable-report-area">
+        <!-- Title & Header -->
+        <div class="glass-card p-4 mb-4" data-aos="zoom-in">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <h3 id="report-title" class="text-white mb-1">Daily Environmental & Effluent Monitoring Report</h3>
+                    <div class="text-muted small">Generated on: <span id="report-generated-at" class="text-emerald font-monospace">Loading...</span> | Scope: <span id="report-timeframe" class="text-light">Past 24 Hours</span></div>
+                </div>
+                <div>
+                    <span class="badge bg-emerald text-dark fw-bold fs-6 p-2"><i class="fas fa-check-circle me-1"></i> Compliance: 96.4%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Metrics Cards -->
+        <div class="row g-3 mb-4" data-aos="fade-up">
+            <div class="col-md-3 col-6">
+                <div class="glass-card p-3 text-center">
+                    <div class="text-muted small">AVG pH LEVEL</div>
+                    <div id="rep-ph" class="fs-3 fw-bold text-emerald">7.35</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="glass-card p-3 text-center">
+                    <div class="text-muted small">AVG TEMPERATURE</div>
+                    <div id="rep-temp" class="fs-3 fw-bold text-danger">30.8 °C</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="glass-card p-3 text-center">
+                    <div class="text-muted small">AVG TDS</div>
+                    <div id="rep-tds" class="fs-3 fw-bold text-cyan">445 ppm</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="glass-card p-3 text-center">
+                    <div class="text-muted small">AVG TURBIDITY</div>
+                    <div id="rep-turbidity" class="fs-3 fw-bold text-warning">7.9 NTU</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Event & Audit Table -->
+        <div class="glass-card p-4 mb-4" data-aos="fade-up">
+            <h5 class="text-white mb-3"><i class="fas fa-list text-cyan me-2"></i> Audit Trail & Action Log</h5>
+            <div class="table-responsive">
+                <table class="table table-dark table-striped align-middle mb-0" style="background: transparent;">
+                    <thead>
+                        <tr class="text-muted border-secondary">
+                            <th>Timestamp</th>
+                            <th>Parameter Event</th>
+                            <th>Reading Trigger</th>
+                            <th>Automated / Operator Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="report-table-body">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    loadReport('daily', document.querySelector('.btn-outline-glass.active'));
+});
+
+function loadReport(type, btnElement) {
+    if (btnElement) {
+        document.querySelectorAll('.btn-outline-glass').forEach(b => b.classList.remove('active'));
+        btnElement.classList.add('active');
+    }
+
+    fetch(`/report?type=${type}`)
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('report-title').textContent = data.title;
+            document.getElementById('report-generated-at').textContent = data.generated_at;
+            document.getElementById('report-timeframe').textContent = data.timeframe;
+
+            document.getElementById('rep-ph').textContent = data.metrics.avg_ph;
+            document.getElementById('rep-temp').textContent = `${data.metrics.avg_temp} °C`;
+            document.getElementById('rep-tds').textContent = `${data.metrics.avg_tds} ppm`;
+            document.getElementById('rep-turbidity').textContent = `${data.metrics.avg_turbidity} NTU`;
+
+            const tbody = document.getElementById('report-table-body');
+            tbody.innerHTML = data.logs.map(log => `
+                <tr>
+                    <td class="font-monospace text-muted small">${log.time}</td>
+                    <td class="fw-semibold text-light">${log.parameter}</td>
+                    <td><span class="badge bg-dark border border-secondary">${log.reading}</span></td>
+                    <td class="text-emerald small">${log.action}</td>
+                </tr>
+            `).join('');
+        })
+        .catch(err => console.error('Error fetching report:', err));
+}
+</script>
+{% endblock %}

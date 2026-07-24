@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Alerts & Notifications - AI Guardian{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4" data-aos="fade-down">
+        <div>
+            <div class="badge-glow mb-1"><i class="fas fa-bell me-1"></i> REAL-TIME INCIDENT LOG</div>
+            <h1 class="text-white h2 mb-0">System Alerts & Notifications</h1>
+        </div>
+        <div>
+            <span class="badge bg-dark border border-secondary text-muted">
+                <i class="fas fa-satellite text-emerald me-1"></i> ESP32 Sensor Triggers
+            </span>
+        </div>
+    </div>
+
+    <!-- Alert Severity Legend -->
+    <div class="row g-3 mb-4" data-aos="fade-up">
+        <div class="col-md-4">
+            <div class="glass-card p-3 border-start border-4 border-danger">
+                <div class="fw-bold text-danger"><i class="fas fa-exclamation-triangle me-2"></i> Critical Alerts (Red)</div>
+                <div class="text-muted small">Emergency valve closures, severe pH breaches, toxic TDS spikes.</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card p-3 border-start border-4 border-warning">
+                <div class="fw-bold text-warning"><i class="fas fa-exclamation-circle me-2"></i> Warning Alerts (Yellow)</div>
+                <div class="text-muted small">Moderate turbidity, elevated temperature, pump status changes.</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card p-3 border-start border-4 border-info">
+                <div class="fw-bold text-info"><i class="fas fa-info-circle me-2"></i> Information Logs (Green/Blue)</div>
+                <div class="text-muted small">Node heartbeats, WiFi re-connections, scheduled report exports.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Alerts Timeline List -->
+    <div class="row">
+        <div class="col-12" data-aos="fade-up" data-aos-delay="100">
+            <div class="glass-card p-4">
+                <h5 class="text-white mb-4"><i class="fas fa-history text-emerald me-2"></i> Live Incident Feed</h5>
+                
+                <div id="alerts-container">
+                    <!-- Dynamic Alert Cards rendered by static/js/alerts.js -->
+                    <div class="text-center py-4 text-muted">
+                        <div class="spinner-border spinner-border-sm text-emerald me-2"></div> Loading real-time alerts stream...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_request_root if url_request_root else '' }}/static/js/alerts.js"></script>
+{% endblock %}

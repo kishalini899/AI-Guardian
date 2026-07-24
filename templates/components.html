@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+
+{% block title %}Hardware Components - AI Guardian{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="text-center max-w-800 mx-auto mb-5" data-aos="fade-up">
+        <div class="badge-glow mb-2">HARDWARE ARCHITECTURE</div>
+        <h1 class="text-white display-5">IoT Hardware Component Suite</h1>
+        <p class="text-muted lead fs-6">
+            Explore the embedded sensing, microcomputing, and actuation hardware powering AI Guardian's zero-lag effluent monitoring node.
+        </p>
+    </div>
+
+    <!-- Components Grid -->
+    <div class="row g-4">
+        <!-- 1. ESP32 -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="glass-card p-4 component-card">
+                <div>
+                    <div class="component-img-placeholder">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="text-white mb-0">ESP32 Microcontroller</h4>
+                        <span class="status-pill connected">CONNECTED</span>
+                    </div>
+                    <p class="text-muted small">Dual-core 240MHz processor handling sensor analog sampling, local safety logic, and REST telemetry transmission over Wi-Fi.</p>
+                </div>
+                <div class="pt-3 border-top border-secondary text-muted small d-flex justify-content-between">
+                    <span>Protocol: HTTP/REST</span>
+                    <span class="text-emerald">3.3V / 5V DC</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. pH Sensor -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
+            <div class="glass-card p-4 component-card">
+                <div>
+                    <div class="component-img-placeholder text-emerald">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="text-white mb-0">pH Sensor Module</h4>
+                        <span class="status-pill connected">CONNECTED</span>
+                    </div>
+                    <p class="text-muted small">Analog glass electrode probe measuring hydrogen-ion activity (pH 0-14) to detect acid or alkaline dye discharge spikes.</p>
+                </div>
+                <div class="pt-3 border-top border-secondary text-muted small d-flex justify-content-between">
+                    <span>Range: 0.0 - 14.0 pH</span>
+                    <span class="text-emerald">Analog Pin A0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. TDS Sensor -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="glass-card p-4 component-card">
+                <div>
+                    <div class="component-img-placeholder text-cyan">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="text-white mb-0">TDS Sensor</h4>
+                        <span class="status-pill connected">CONNECTED</span>
+                    </div>
+                    <p class="text-muted small">Total Dissolved Solids probe evaluating ionic concentration and salt content (ppm) from textile fixing agents.</p>
+                </div>
+                <div class="pt-3 border-top border-secondary text-muted small d-flex justify-content-between">
+                    <span>Range: 0 - 1000 ppm</span>
+                    <span class="text-emerald">Analog Pin A1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Turbidity Sensor -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+            <div class="glass-card p-4 component-card">
+                <div>
+                    <div class="component-img-placeholder text-warning">
+                        <i class="fas fa-eye-slash"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="text-white mb-0">Turbidity Sensor</h4>
+                        <span class="status-pill connected">CONNECTED</span>
+                    </div>
+                    <p class="text-muted small">Optical light-scattering sensor measuring water clarity and suspended dye particles in Nephelometric Turbidity Units (NTU).</p>
+                </div>
+                <div class="pt-3 border-top border-secondary text-muted small d-flex justify-content-between">
+                    <span>Range: 0 - 4550 NTU</span>
+                    <span class="text-emerald">Analog Pin A2</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Water Flow Sensor -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="glass-card p-4 component-card">
+                <div>
+                    <div class="component-img-placeholder text-blue">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="text-white mb-0">Water Flow Sensor</h4>
+                        <span class="status-pill connected">CONNECTED</span>
+                    </div>
+                    <p class="text-muted small">YF-S201 Hall-Effect pulse sensor quantifying wastewater throughput volume (L/min) flowing through discharge pipes.</p>
+                </div>
+                <div class="pt-3 border-top border-secondary text-muted small d-flex justify-content-between">
+                    <span>Rate: 1 - 30 L/min</span>
+                    <span class="text-emerald">Digital Pulse GPIO4</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Temperature Sensor -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350">
+            <div class="glass-card p-4 component-card">
+                <div>
+                    <div class="component-img-placeholder text-danger">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="text-white mb-0">DS18B20 Temp Sensor</h4>
+                        <span class="status-pill connected">CONNECTED</span>
+                    </div>
+                    <p class="text-muted small">Waterproof 1-Wire digital probe monitoring thermal pollution from hot textile washing and batch dye liquor tanks.</p>
+                </div>
+                <div class="pt-3 border-top border-secondary text-muted small d-flex justify-content-between">
+                    <span>Accuracy: ±0.5°C</span>
+                    <span class="text-emerald">1-Wire GPIO5</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Relay Module -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="glass-card p-4 component-card">
+                <div>
+                    <div class="component-img-placeholder text-warning">
+                        <i class="fas fa-toggle-on"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="text-white mb-0">4-Channel Relay Module</h4>
+                        <span class="status-pill active">ACTIVE</span>
+                    </div>
+                    <p class="text-muted small">Optocoupler-isolated 250V AC/10A relays allowing low-voltage ESP32 signals to safely switch high-power pumps and valves.</p>
+                </div>
+                <div class="pt-3 border-top border-secondary text-muted small d-flex justify-content-between">
+                    <span>Channels: 4 Opto-Isolated</span>
+                    <span class="text-emerald">GPIO12 / GPIO13</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Water Pump -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="450">
+            <div class="glass-card p-4 component-card">
+                <div>
+                    <div class="component-img-placeholder text-cyan">
+                        <i class="fas fa-pump-soap"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="text-white mb-0">Water Pump</h4>
+                        <span class="status-pill active">RUNNING (ON)</span>
+                    </div>
+                    <p class="text-muted small">12V DC submersible effluent pump driving wastewater through filtration beds or recirculating for neutralization.</p>
+                </div>
+                <div class="pt-3 border-top border-secondary text-muted small d-flex justify-content-between">
+                    <span>Power: 12V DC / 2A</span>
+                    <span class="text-emerald">Relay Ch-1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Solenoid Valve -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+            <div class="glass-card p-4 component-card">
+                <div>
+                    <div class="component-img-placeholder text-emerald">
+                        <i class="fas fa-faucet"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="text-white mb-0">Solenoid Valve</h4>
+                        <span class="status-pill good">OPEN (READY)</span>
+                    </div>
+                    <p class="text-muted small">Normally Closed 12V electromagnetic valve acting as instant physical cutoff to halt toxic effluent discharge into riverways.</p>
+                </div>
+                <div class="pt-3 border-top border-secondary text-muted small d-flex justify-content-between">
+                    <span>Type: 1/2" N/C Electric</span>
+                    <span class="text-emerald">Relay Ch-2</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. Buzzer -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="550">
+            <div class="glass-card p-4 component-card">
+                <div>
+                    <div class="component-img-placeholder text-danger">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="text-white mb-0">Piezo Alarm Buzzer</h4>
+                        <span class="status-pill connected">STANDBY</span>
+                    </div>
+                    <p class="text-muted small">High-decibel acoustic alarm sounding immediate local warnings for plant technicians whenever chemical thresholds breach safe limits.</p>
+                </div>
+                <div class="pt-3 border-top border-secondary text-muted small d-flex justify-content-between">
+                    <span>Sound Level: 85dB</span>
+                    <span class="text-emerald">Digital GPIO14</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. LCD Display -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+            <div class="glass-card p-4 component-card">
+                <div>
+                    <div class="component-img-placeholder text-blue">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="text-white mb-0">16x2 I2C LCD Display</h4>
+                        <span class="status-pill active">DISPLAYING</span>
+                    </div>
+                    <p class="text-muted small">Character screen providing instant on-site readings (pH, TDS, AI status) directly on the industrial control enclosure panel.</p>
+                </div>
+                <div class="pt-3 border-top border-secondary text-muted small d-flex justify-content-between">
+                    <span>Interface: I2C (0x27)</span>
+                    <span class="text-emerald">GPIO21 (SDA) / GPIO22 (SCL)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. WiFi Module -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="650">
+            <div class="glass-card p-4 component-card">
+                <div>
+                    <div class="component-img-placeholder text-cyan">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="text-white mb-0">WiFi Transceiver (ESP32)</h4>
+                        <span class="status-pill connected">802.11 B/G/N</span>
+                    </div>
+                    <p class="text-muted small">Integrated 2.4GHz Wi-Fi antenna connecting the IoT edge hardware node to the Flask backend server and cloud dashboard.</p>
+                </div>
+                <div class="pt-3 border-top border-secondary text-muted small d-flex justify-content-between">
+                    <span>Frequency: 2.4 GHz</span>
+                    <span class="text-emerald">Built-in ESP32</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13. Power Supply -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="700">
+            <div class="glass-card p-4 component-card">
+                <div>
+                    <div class="component-img-placeholder text-emerald">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="text-white mb-0">12V/5A Power Supply</h4>
+                        <span class="status-pill connected">STABLE</span>
+                    </div>
+                    <p class="text-muted small">Industrial AC-to-DC regulated power supply with LM2596 buck converter supplying 12V for pumps/valves and 5V for microcontrollers.</p>
+                </div>
+                <div class="pt-3 border-top border-secondary text-muted small d-flex justify-content-between">
+                    <span>Input: 110V-240V AC</span>
+                    <span class="text-emerald">Out: 12V / 5V DC</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
