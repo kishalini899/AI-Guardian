@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, jsonify, request
 from models.sensor_engine import sensor_engine
 from models.ai_model import AIPredictionEngine
@@ -62,14 +63,12 @@ def contact():
 @app.route('/sensor-data', methods=['GET', 'POST'])
 def handle_sensor_data():
     if request.method == 'POST':
-        # Accept telemetry from real ESP32 microcontroller or UI simulator
         payload = request.get_json(silent=True) or request.form.to_dict()
         if not payload:
             return jsonify({"status": "error", "message": "Invalid or missing JSON payload"}), 400
         updated_state = sensor_engine.update_from_esp32(payload)
         return jsonify({"status": "success", "data": updated_state})
     else:
-        # GET request returns current telemetry state
         return jsonify(sensor_engine.get_state())
 
 @app.route('/predict', methods=['GET', 'POST'])
@@ -106,10 +105,9 @@ def get_alerts_api():
     })
 
 if __name__ == '__main__':
-    # Run server locally on 0.0.0.0:5000
+    port = int(os.environ.get("PORT", 5000))
     print("====================================================")
     print(" AI Guardian for Textile Dyeing Plants Server Active")
-    print(" URL: http://127.0.0.1:5000")
-    print(" ESP32 Ingestion API: http://127.0.0.1:5000/sensor-data")
+    print(f" URL: http://0.0.0.0:{port}")
     print("====================================================")
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=port, debug=False)
